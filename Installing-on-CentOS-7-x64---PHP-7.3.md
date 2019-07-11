@@ -78,9 +78,11 @@ sudo make install
 If your system has multiple PHP versions installed, the flow is a bit different. The example below applies to Plesk using PHP 7.3. Note the path _/opt/plesk/php/7.3/bin/_ as well as _--with-php-config_ option. Repeat for any version you want to compile the module for.
 
 ```bash
-cd /usr/local/src
-git clone https://github.com/phpv8/v8js.git
-cd v8js
+# No need to repeat if done once
+# cd /usr/local/src
+# git clone https://github.com/phpv8/v8js.git
+# cd v8js
+
 /opt/plesk/php/7.3/bin/phpize
 ./configure --with-v8js=/opt/v8 --with-php-config=/opt/plesk/php/7.3/bin/php-config LDFLAGS="-lstdc++"
 make -B
