@@ -6,7 +6,7 @@ Compiling and installing the module might cause some headache if you run into er
 # V8
 sudo yum --enablerepo=epel install curl git python python-software-properties glib2-devel subversion gcc gcc-c++ make chrpath redhat-lsb-core
 # PHP
-sudo yum php php-devel re2c
+sudo yum install php php-devel re2c
 ```
 
 If you want your system PHP (defaults to PHP5) to be PHP 7.3 (or any other version), you need to add a repository that has provides it. I've tested here by using [Remi's RPM](https://rpms.remirepo.net/wizard/) PHP 7.3.
