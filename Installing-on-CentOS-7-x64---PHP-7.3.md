@@ -4,7 +4,7 @@ Compiling and installing the module might cause some headache if you run into er
 
 ```bash
 # V8
-sudo yum --enablerepo=epel install curl git python python-software-properties glib2-devel subversion gcc gcc-c++ make chrpath redhat-lsb-core
+sudo yum --enablerepo=epel install curl git python glib2-devel subversion gcc gcc-c++ make chrpath redhat-lsb-core
 # PHP
 sudo yum install php php-devel re2c
 ```
@@ -25,9 +25,10 @@ cd gcc-8.3.0/
 ./configure --disable-multilib --enable-languages=c,c++
 make
 sudo make install
+export LD_LIBRARY_PATH=/usr/local/lib:/usr/lib:/usr/local/lib64:/usr/lib64
 ```
 
-If you run `gcc -v` now it should tell `8.3.0`. If not try `sudo ldconfig` to refresh the shared libraries, `exec bash` to restart your bash session, or just a `sudo reboot` for your server. Additional help can be found on the internet ([here](http://benjaminberhault.com/post/2018/06/22/install-gcc-on-rhel-centos-7.html) for example).
+If you run `gcc -v` now it should tell `8.3.0`. If not try `sudo ldconfig` to refresh the shared libraries, `exec bash` to restart your bash session, or just a `sudo reboot` for your server. Additional help can be found on the internet ([here](http://benjaminberhault.com/post/2018/06/22/install-gcc-on-rhel-centos-7.html) for example). In the last step we've set our LD_LIBRARY_PATH, this is where the `GLIBCXX_3.4.xx` libraries from GCC can be found.
 
 # Installing v8
 
