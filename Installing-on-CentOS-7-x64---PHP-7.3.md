@@ -103,4 +103,17 @@ You can run `echo "<?php phpinfo();" | php | grep -i v8` to test.
 
 ![Result](https://i.imgur.com/t39DWok.png)
 
+# Troubleshooting
+
+* PHP Warning:  PHP Startup: Unable to load dynamic library 'v8js.so' (tried: /usr/lib64/php/modules/v8js.so (/lib64/libstdc++.so.6: version `GLIBCXX_3.4.21' not found (required by /opt/v8/lib/libv8_libplatform.so)), /usr/lib64/php/modules/v8js.so.so (/usr/lib64/php/modules/v8js.so.so: cannot open shared object file: No such file or directory)) in Unknown on line 0
+
+This means PHP could not find the (new) GCC version libraries, set via `export` before. The solution is to manually add it to the shared libraries. Run **as root** the following commands:
+
+```bash
+echo "/usr/local/lib64" > /etc/ld.so.conf.d/gcc-8.3.0.x86_64.conf
+ldconfig
+```
+We're assuming the new gcc libraries are in `/usr/local/lib64` (if you've followed the instructions above). The map `/etc/ld.so.conf.d/` contains various files, each with a string of a map that should get included by ld. You can ignore a warning about `/usr/local/lib64/libstdc++.so.6.0.25-gdb.py is not an ELF file - it has the wrong magic bytes at the start`. It's a [very old issue](https://ericjmritz.wordpress.com/2013/08/24/ldconfig-usrliblibstdc-so-6-0-18-gdb-py-error/) with gcc. 
+
+Restart your webserver (httpd) and the error should be gone and the extension loaded! 
 
