@@ -34,6 +34,8 @@ If you run `gcc -v` now it should tell `8.3.0`. If not try `sudo ldconfig` to re
 
 This will build the latest **stable** version as of this moment used by Chromium and Chrome (7.5.288.23). You can find the currently latest stable versions [here](https://omahaproxy.appspot.com/), found in the column _v8\_version_. 
 
+/!\ DONT FORGET TO REPLACE THE V8 VERSION NUMBER, IT WON'T WORK IF YOU DON'T DO THAT
+
 ```bash
 # Add depot_tools
 cd /usr/local
@@ -44,7 +46,7 @@ export PATH=`pwd`/depot_tools:"$PATH"
 cd /usr/local/src
 fetch v8
 cd v8
-git checkout 7.5.288.23 # v8_version here
+git checkout 11.8.31# v8_version here
 gclient sync
 ./build/install-build-deps.sh
 gn gen out.gn/library --args='use_custom_libcxx=false is_component_build=true is_debug=false target_cpu="x64" use_goma=false goma_dir="None" v8_enable_backtrace=true v8_enable_disassembler=true v8_enable_object_print=true v8_enable_verify_heap=true'
