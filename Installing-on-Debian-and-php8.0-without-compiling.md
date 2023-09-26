@@ -1,4 +1,4 @@
-Installing the module might cause some headache if you run into errors. The installation below was tested on Debian GNU/Linux 12 64-bits machine and the module installed in PHP 8.0. 
+The installation below was tested on Debian GNU/Linux 12 64-bits machine and the module installed in PHP 8.0. 
 
 Let's get started.
 
